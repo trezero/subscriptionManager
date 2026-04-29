@@ -1,0 +1,16 @@
+services:
+  subscription-manager-db:
+    image: postgres:15
+    container_name: subscription-manager-postgres
+    environment:
+      POSTGRES_USER: subscription_manager
+      POSTGRES_PASSWORD: subscription_manager_password
+      POSTGRES_DB: subscription_manager
+    ports:
+      - "5434:5432"
+    volumes:
+      - subscription-manager-pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  subscription-manager-pgdata:
